@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import StatCard from '../../components/ui/StatCard.jsx';
-
+import ChallengeTracker from '../../components/ui/ChallengeTracker.jsx';
 import {
   Flame,
   Target,
@@ -15,6 +15,11 @@ function Dashboard() {
     { name: 'Drink 2L Water', time: 'Throughout the day', completed: false },
     { name: 'Evening Walk', time: '6:00 PM', completed: false },
   ])
+
+  const [completedChallengeDays, setCompletedChallengeDays] = useState(12);
+
+
+
     const toggleHabit = (selectedName) => {
        setHabits((currentHabits) =>
           currentHabits.map((habit) =>
@@ -31,6 +36,9 @@ function Dashboard() {
     const completionPercentage = Math.round(
           (completedCount / habits.length) * 100
     )
+    const challengePercentage = Math.round(
+          (completedChallengeDays / 30) * 100
+   );
 
   return (
     <div className="p-8">
@@ -131,11 +139,11 @@ function Dashboard() {
           <div className="mt-8">
             <div className="mb-2 flex justify-between text-sm">
               <span>Overall progress</span>
-              {completionPercentage}%
+              {challengePercentage}%
             </div>
 
             <div className="h-2 overflow-hidden rounded-full bg-emerald-800">
-              <div className="h-full  rounded-full bg-emerald-400"  style={{ width: `${completionPercentage}%` }}/>
+              <div className="h-full  rounded-full bg-emerald-400"  style={{ width: `${challengePercentage}%` }}/>
             </div>
 
             <p className="mt-3 text-sm text-emerald-200">
@@ -143,6 +151,8 @@ function Dashboard() {
             </p>
           </div>
         </div>
+
+        <ChallengeTracker />
 
       </section>
     </div>
