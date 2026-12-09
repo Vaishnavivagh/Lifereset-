@@ -1,9 +1,9 @@
-import { useState } from "react";
+// import { useState } from "react";
 
-function ChallengeTracker() {
+function ChallengeTracker({ completedDays, setCompletedDays }) {
   const days = Array.from({ length: 30 }, (_, index) => index + 1);
 
-  const [completedDays, setCompletedDays] = useState([]);
+  // const [completedDays, setCompletedDays] = useState([]);
 
   const completedCount = completedDays.length;
 

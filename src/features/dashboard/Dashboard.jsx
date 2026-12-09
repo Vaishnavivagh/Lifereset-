@@ -16,8 +16,12 @@ function Dashboard() {
     { name: 'Evening Walk', time: '6:00 PM', completed: false },
   ])
 
-  const [completedChallengeDays, setCompletedChallengeDays] = useState(12);
+  // const [completedChallengeDays, setCompletedChallengeDays] = useState(12);
+      const [completedDays, setCompletedDays] = useState(
+            Array.from({ length: 12 }, (_, index) => index + 1)
+      );
 
+      const completedChallengeDays = completedDays.length;
 
 
     const toggleHabit = (selectedName) => {
@@ -108,7 +112,8 @@ function Dashboard() {
 
           <div className="space-y-5">
             {habits.map((habit) => (
-              <button
+                    <button
+                     key={habit.name}
                      onClick={() => toggleHabit(habit.name)}
                      className={`rounded-full px-3 py-1 text-xs font-medium ${
                      habit.completed
@@ -116,8 +121,8 @@ function Dashboard() {
                       : 'bg-slate-100 text-slate-500'
                     }`}
                    >
-  {habit.completed ? 'Completed' : 'Mark Complete'}
-</button>
+                  {habit.completed ? 'Completed' : 'Mark Complete'}
+                   </button>
             ))}
           </div>
         </div>
@@ -147,12 +152,15 @@ function Dashboard() {
             </div>
 
             <p className="mt-3 text-sm text-emerald-200">
-              12 of 30 days completed
+              {completedChallengeDays} of 30 days completed
             </p>
           </div>
         </div>
 
-        <ChallengeTracker />
+        <ChallengeTracker 
+          completedDays={completedDays}
+          setCompletedDays={setCompletedDays}
+        />
 
       </section>
     </div>
