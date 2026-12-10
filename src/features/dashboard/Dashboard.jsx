@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import StatCard from '../../components/ui/StatCard.jsx';
 import ChallengeTracker from '../../components/ui/ChallengeTracker.jsx';
 import {
@@ -17,9 +17,13 @@ function Dashboard() {
   ])
 
   // const [completedChallengeDays, setCompletedChallengeDays] = useState(12);
-      const [completedDays, setCompletedDays] = useState(
-            Array.from({ length: 12 }, (_, index) => index + 1)
-      );
+      const [completedDays, setCompletedDays] = useState(() => {
+  const savedDays = localStorage.getItem("lifereset-completed-days");
+
+  return savedDays
+    ? JSON.parse(savedDays)
+    : Array.from({ length: 12 }, (_, index) => index + 1);
+});
 
       const completedChallengeDays = completedDays.length;
 
