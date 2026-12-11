@@ -28,16 +28,16 @@ function Dashboard() {
       const completedChallengeDays = completedDays.length;
 
 
-    const toggleHabit = (selectedName) => {
-       setHabits((currentHabits) =>
-          currentHabits.map((habit) =>
-          habit.name === selectedName
-          ? { ...habit, completed: !habit.completed }
-          : habit
-          )
-        )
-    }
-    const completedCount = habits.filter(
+    // const toggleHabit = (selectedName) => {
+    //    setHabits((currentHabits) =>
+    //       currentHabits.map((habit) =>
+    //       habit.name === selectedName
+    //       ? { ...habit, completed: !habit.completed }
+    //       : habit
+    //       )
+    //     )
+    // }
+    const completedCount = habits.filter(   
          (habit) => habit.completed
     ).length
 
