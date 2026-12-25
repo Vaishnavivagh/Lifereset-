@@ -9,12 +9,23 @@ import {
 } from 'lucide-react'
 
 function Dashboard() {
-  const [habits, setHabits] = useState([
-    { name: 'Morning Exercise', time: '7:00 AM', completed: true },
-    { name: 'Read 20 Pages', time: '9:00 AM', completed: true },
+  const [habits, setHabits] = useState(() => {
+  const savedHabits = localStorage.getItem("lifereset-habits");
+  const savedDate = localStorage.getItem("lifereset-habits-date");
+
+  const today = new Date().toDateString();
+
+  if (savedDate === today && savedHabits) {
+    return JSON.parse(savedHabits);
+  }
+
+  return [
+    { name: 'Morning Exercise', time: '7:00 AM', completed: false },
+    { name: 'Read 20 Pages', time: '9:00 AM', completed: false },
     { name: 'Drink 2L Water', time: 'Throughout the day', completed: false },
     { name: 'Evening Walk', time: '6:00 PM', completed: false },
-  ])
+  ];
+});
 
   // const [completedChallengeDays, setCompletedChallengeDays] = useState(12);
       const [completedDays, setCompletedDays] = useState(() => {
@@ -28,15 +39,28 @@ function Dashboard() {
       const completedChallengeDays = completedDays.length;
 
 
-    // const toggleHabit = (selectedName) => {
-    //    setHabits((currentHabits) =>
-    //       currentHabits.map((habit) =>
-    //       habit.name === selectedName
-    //       ? { ...habit, completed: !habit.completed }
-    //       : habit
-    //       )
-    //     )
-    // }
+    const toggleHabit = (selectedName) => {
+       setHabits((currentHabits) =>
+          currentHabits.map((habit) =>
+          habit.name === selectedName                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+          ? { ...habit, completed: !habit.completed }
+          : habit
+          )
+        )
+    }
+    useEffect(() => {
+  const today = new Date().toDateString();
+
+  localStorage.setItem(
+    "lifereset-habits",
+    JSON.stringify(habits)
+  );
+
+  localStorage.setItem(
+    "lifereset-habits-date",
+    today
+  );
+}, [habits]);
     const completedCount = habits.filter(   
          (habit) => habit.completed
     ).length
@@ -71,7 +95,7 @@ function Dashboard() {
 
         <StatCard
           title="Active Habits"
-          value="5"
+          value= {habits.length}
           subtitle="Habits you're building"
           icon={Flame}
         />
@@ -92,7 +116,7 @@ function Dashboard() {
 
         <StatCard
           title="Challenge Progress"
-          value="12/30"
+          value={`${completedChallengeDays}/30`}
           subtitle="Days completed"
           icon={CalendarDays}
         />
